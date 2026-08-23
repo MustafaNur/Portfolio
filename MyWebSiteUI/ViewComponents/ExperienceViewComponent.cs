@@ -19,7 +19,10 @@ namespace MyWebSiteUI.ViewComponents
         public async Task<IViewComponentResult> InvokeAsync()
         {
             // Business katmanından verileri çekiyoruz
-            var values = _experienceService.TGetAll();
+            var values = _experienceService.TGetAll()
+                .OrderByDescending(experience => experience.ExperienceID)
+                .Take(4)
+                .ToList();
             return View(values);
         }
     }

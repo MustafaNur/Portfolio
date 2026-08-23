@@ -19,7 +19,10 @@ namespace MyWebSiteUI.ViewComponents
         public async Task<IViewComponentResult> InvokeAsync()
         {
             // Business katmanından verileri çekiyoruz
-            var values = _certificateService.TGetAll();
+            var values = _certificateService.TGetAll()
+                .OrderByDescending(certificate => certificate.CertificateID)
+                .Take(4)
+                .ToList();
             return View(values);
         }
     }

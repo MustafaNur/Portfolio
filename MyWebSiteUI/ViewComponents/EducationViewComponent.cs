@@ -19,7 +19,9 @@ namespace MyWebSiteUI.ViewComponents
         public async Task<IViewComponentResult> InvokeAsync()
         {
             // Business katmanından verileri çekiyoruz
-            var values = _educationService.TGetAll();
+            var values = _educationService.TGetAll()
+                .OrderByDescending(education => education.EducationStartDate)
+                .ToList();
             return View(values);
         }
     }

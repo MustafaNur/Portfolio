@@ -33,12 +33,28 @@ From developing web applications and APIs with ASP.NET Core to integrating AI-po
 								<li class="masonry_in">
 									<div class="item">
 										<div class="title_holder">
-											<h3><a class="fn__link zoom" href="@item.PortfolioImage" data-title="Smashing Magazine Print">@item.PortfolioTitle</a></h3>
+											<h3>
+												@if (!string.IsNullOrWhiteSpace(item.PortfolioLink))
+												{
+													<a class="fn__link project_link" href="@item.PortfolioLink">@item.PortfolioTitle</a>
+												}
+												else
+												{
+													<a class="fn__link zoom" href="@item.PortfolioImage" data-title="Smashing Magazine Print">@item.PortfolioTitle</a>
+												}
+											</h3>
 											<p>@item.PortfolioDescription</p>
 										</div>
 
 										<div class="img_holder">
-											<a class="zoom" href="@item.PortfolioImage" data-title="Smashing Magazine Print"></a>
+											@if (!string.IsNullOrWhiteSpace(item.PortfolioLink))
+											{
+												<a class="project_link" href="@item.PortfolioLink" aria-label="@item.PortfolioTitle"></a>
+											}
+											else
+											{
+												<a class="zoom" href="@item.PortfolioImage" data-title="Smashing Magazine Print"></a>
+											}
 											<img src="@item.PortfolioImage" alt="Project Image" style="width: 100%; height: 450px;" />
 											<div class="abs_img" data-bg-img="@item.PortfolioImage"></div>
 										</div>

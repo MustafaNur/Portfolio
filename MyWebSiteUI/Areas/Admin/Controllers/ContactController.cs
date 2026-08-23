@@ -14,7 +14,7 @@ public class ContactController : AdminControllerBase
         _contactService = contactService;
     }
 
-    public IActionResult Index() => View(_contactService.TGetAll());
+    public IActionResult Index() => View(_contactService.TGetAll().OrderByDescending(contact => contact.ContactID));
 
     public IActionResult Create() => View();
 

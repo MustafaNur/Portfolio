@@ -10,3 +10,15 @@ C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\Debug\net10.0\refint\Core.dll
 C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\Debug\net10.0\Core.pdb
 C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\Debug\net10.0\ref\Core.dll
 C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\Debug\net10.0\Core.sourcelink.json
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\ValidationOutput\Core.deps.json
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\ValidationOutput\Core.dll
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\ValidationOutput\Core.pdb
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\PortfolioValidationOutput\Core.deps.json
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\PortfolioValidationOutput\Core.dll
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\PortfolioValidationOutput\Core.pdb
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\ContactValidationOutput\Core.deps.json
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\ContactValidationOutput\Core.dll
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\ContactValidationOutput\Core.pdb
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\JsValidationOutput\Core.deps.json
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\JsValidationOutput\Core.dll
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\JsValidationOutput\Core.pdb
