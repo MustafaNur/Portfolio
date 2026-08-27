@@ -14,7 +14,7 @@ public class ContactController : AdminControllerBase
         _contactService = contactService;
     }
 
-    public IActionResult Index() => View(_contactService.TGetAll().OrderByDescending(contact => contact.ContactID));
+    public IActionResult Index() => View(_contactService.TGetAll().OrderByDescending(contact => contact.ContactID).ToList());
 
     public IActionResult Create() => View();
 
@@ -41,6 +41,8 @@ public class ContactController : AdminControllerBase
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
     public IActionResult Delete(int id)
     {
         var model = _contactService.TGetById(id);
