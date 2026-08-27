@@ -1,0 +1,12 @@
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\bin\Validation3\Core.deps.json
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\bin\Validation3\Core.dll
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\bin\Validation3\Core.pdb
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\Validation3\Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\Validation3\Core.AssemblyInfoInputs.cache
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\Validation3\Core.AssemblyInfo.cs
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\Validation3\Core.csproj.CoreCompileInputs.cache
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\Validation3\Core.sourcelink.json
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\Validation3\Core.dll
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\Validation3\refint\Core.dll
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\Validation3\Core.pdb
+C:\Users\musta\OneDrive\Desktop\WebSite\Core\obj\Validation3\ref\Core.dll
