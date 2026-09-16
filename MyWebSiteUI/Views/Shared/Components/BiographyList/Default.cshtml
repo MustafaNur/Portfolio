@@ -48,7 +48,12 @@
 							<span class="line bottom_hover"></span>
 							<span class="line top"></span>
 							<span class="line bottom"></span>
+<<<<<<< HEAD
 										<a href="~/mainpack/html/img/MustafaNurCV.pdf" download>
+=======
+							@{ var cvPath = Model.FirstOrDefault()?.BiographyCV; }
+							<a href="@(string.IsNullOrWhiteSpace(cvPath) ? Url.Content("~/mainpack/html/img/MustafaNurCV.pdf") : Url.Content(cvPath))" download>
+>>>>>>> 19f187e (dockerfile)
 								<span class="icon">
 									<img src="~/mainpack/html/svg/inbox.svg" alt="" class="fn__svg" />
 									<img src="~/mainpack/html/svg/arrow.svg" alt="" class="fn__svg arrow" />
