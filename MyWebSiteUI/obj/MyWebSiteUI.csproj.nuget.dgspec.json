@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\MyWebSiteUI\\MyWebSiteUI.csproj": {}
+    "C:\\Users\\musta\\Desktop\\WebSite\\MyWebSiteUI\\MyWebSiteUI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Business\\Business.csproj": {
+    "C:\\Users\\musta\\Desktop\\WebSite\\Business\\Business.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Business\\Business.csproj",
+        "projectUniqueName": "C:\\Users\\musta\\Desktop\\WebSite\\Business\\Business.csproj",
         "projectName": "Business",
-        "projectPath": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Business\\Business.csproj",
+        "projectPath": "C:\\Users\\musta\\Desktop\\WebSite\\Business\\Business.csproj",
         "packagesPath": "C:\\Users\\musta\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Business\\obj\\",
+        "outputPath": "C:\\Users\\musta\\Desktop\\WebSite\\Business\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -34,11 +34,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Core\\Core.csproj": {
-                "projectPath": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Core\\Core.csproj"
+              "C:\\Users\\musta\\Desktop\\WebSite\\Core\\Core.csproj": {
+                "projectPath": "C:\\Users\\musta\\Desktop\\WebSite\\Core\\Core.csproj"
               },
-              "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\DataAccess\\Data.csproj": {
-                "projectPath": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\DataAccess\\Data.csproj"
+              "C:\\Users\\musta\\Desktop\\WebSite\\DataAccess\\Data.csproj": {
+                "projectPath": "C:\\Users\\musta\\Desktop\\WebSite\\DataAccess\\Data.csproj"
               }
             }
           }
@@ -363,14 +363,14 @@
         }
       }
     },
-    "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Core\\Core.csproj": {
+    "C:\\Users\\musta\\Desktop\\WebSite\\Core\\Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Core\\Core.csproj",
+        "projectUniqueName": "C:\\Users\\musta\\Desktop\\WebSite\\Core\\Core.csproj",
         "projectName": "Core",
-        "projectPath": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Core\\Core.csproj",
+        "projectPath": "C:\\Users\\musta\\Desktop\\WebSite\\Core\\Core.csproj",
         "packagesPath": "C:\\Users\\musta\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Core\\obj\\",
+        "outputPath": "C:\\Users\\musta\\Desktop\\WebSite\\Core\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -705,14 +705,14 @@
         }
       }
     },
-    "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\DataAccess\\Data.csproj": {
+    "C:\\Users\\musta\\Desktop\\WebSite\\DataAccess\\Data.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\DataAccess\\Data.csproj",
+        "projectUniqueName": "C:\\Users\\musta\\Desktop\\WebSite\\DataAccess\\Data.csproj",
         "projectName": "Data",
-        "projectPath": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\DataAccess\\Data.csproj",
+        "projectPath": "C:\\Users\\musta\\Desktop\\WebSite\\DataAccess\\Data.csproj",
         "packagesPath": "C:\\Users\\musta\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\DataAccess\\obj\\",
+        "outputPath": "C:\\Users\\musta\\Desktop\\WebSite\\DataAccess\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -735,8 +735,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Core\\Core.csproj": {
-                "projectPath": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Core\\Core.csproj"
+              "C:\\Users\\musta\\Desktop\\WebSite\\Core\\Core.csproj": {
+                "projectPath": "C:\\Users\\musta\\Desktop\\WebSite\\Core\\Core.csproj"
               }
             }
           }
@@ -1071,14 +1071,14 @@
         }
       }
     },
-    "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\MyWebSiteUI\\MyWebSiteUI.csproj": {
+    "C:\\Users\\musta\\Desktop\\WebSite\\MyWebSiteUI\\MyWebSiteUI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\MyWebSiteUI\\MyWebSiteUI.csproj",
+        "projectUniqueName": "C:\\Users\\musta\\Desktop\\WebSite\\MyWebSiteUI\\MyWebSiteUI.csproj",
         "projectName": "MyWebSiteUI",
-        "projectPath": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\MyWebSiteUI\\MyWebSiteUI.csproj",
+        "projectPath": "C:\\Users\\musta\\Desktop\\WebSite\\MyWebSiteUI\\MyWebSiteUI.csproj",
         "packagesPath": "C:\\Users\\musta\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\MyWebSiteUI\\obj\\",
+        "outputPath": "C:\\Users\\musta\\Desktop\\WebSite\\MyWebSiteUI\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -1101,11 +1101,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Business\\Business.csproj": {
-                "projectPath": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Business\\Business.csproj"
+              "C:\\Users\\musta\\Desktop\\WebSite\\Business\\Business.csproj": {
+                "projectPath": "C:\\Users\\musta\\Desktop\\WebSite\\Business\\Business.csproj"
               },
-              "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Core\\Core.csproj": {
-                "projectPath": "C:\\Users\\musta\\OneDrive\\Desktop\\WebSite\\Core\\Core.csproj"
+              "C:\\Users\\musta\\Desktop\\WebSite\\Core\\Core.csproj": {
+                "projectPath": "C:\\Users\\musta\\Desktop\\WebSite\\Core\\Core.csproj"
               }
             }
           }
