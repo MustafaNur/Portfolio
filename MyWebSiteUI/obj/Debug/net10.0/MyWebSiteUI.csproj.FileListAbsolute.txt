@@ -2,7 +2,6 @@ C:\Users\musta\OneDrive\Desktop\WebSite\MyWebSiteUI\bin\Debug\net10.0\appsetting
 C:\Users\musta\OneDrive\Desktop\WebSite\MyWebSiteUI\bin\Debug\net10.0\appsettings.json
 C:\Users\musta\OneDrive\Desktop\WebSite\MyWebSiteUI\bin\Debug\net10.0\MyWebSiteUI.staticwebassets.runtime.json
 C:\Users\musta\OneDrive\Desktop\WebSite\MyWebSiteUI\bin\Debug\net10.0\MyWebSiteUI.staticwebassets.endpoints.json
-C:\Users\musta\OneDrive\Desktop\WebSite\MyWebSiteUI\bin\Debug\net10.0\MyWebSiteUI.exe
 C:\Users\musta\OneDrive\Desktop\WebSite\MyWebSiteUI\bin\Debug\net10.0\MyWebSiteUI.deps.json
 C:\Users\musta\OneDrive\Desktop\WebSite\MyWebSiteUI\bin\Debug\net10.0\MyWebSiteUI.runtimeconfig.json
 C:\Users\musta\OneDrive\Desktop\WebSite\MyWebSiteUI\bin\Debug\net10.0\MyWebSiteUI.dll
@@ -806,3 +805,4 @@ C:\Users\musta\OneDrive\Desktop\WebSite\MyWebSiteUI\obj\JsValidationOutput\Busin
 C:\Users\musta\OneDrive\Desktop\WebSite\MyWebSiteUI\obj\JsValidationOutput\Core.pdb
 C:\Users\musta\OneDrive\Desktop\WebSite\MyWebSiteUI\obj\JsValidationOutput\Data.pdb
 C:\Users\musta\OneDrive\Desktop\WebSite\MyWebSiteUI\obj\Debug\net10.0\compressed\5zphvd22by-{0}-a5cojbsl8k-a5cojbsl8k.gz
+C:\Users\musta\OneDrive\Desktop\WebSite\MyWebSiteUI\bin\Debug\net10.0\MyWebSiteUI.exe
