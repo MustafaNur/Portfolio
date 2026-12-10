@@ -1,0 +1,31 @@
+@model List<Service>
+<section class="service" id="service">
+
+    <div class="main_title center">
+        <div class="container max880">
+            <h3>Hizmetler</h3>
+            <p>Freelance olarak destek verebildiğim konular. Projen için fiyat ve süre bilgisini iletişim formundan sorabilirsin.</p>
+        </div>
+    </div>
+
+    <div class="fn_cs_boxed_list modern">
+        <div class="container max1020">
+            <ul>
+                @for (var i = 0; i < Model.Count; i++)
+                {
+                    var s = Model[i];
+                    var anim = i % 2 == 0 ? "fadeInLeft" : "fadeInRight";
+                    var delay = (i * 0.2).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+                    <li class="wow @anim" data-wow-duration="1s" data-wow-delay="@(delay)s">
+                        <div class="item">
+                            <div class="badge fn_service_icon">@Icons.Get(s.Icon, 30)</div>
+                            <h3>@s.Title</h3>
+                            <p>@s.Description</p>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+</section>

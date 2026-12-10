@@ -1,0 +1,191 @@
+@model PortfolioContent
+@{
+    var b = Model.Biography;
+    var hasCv = ViewData["HasCv"] as bool? == true;
+    var levelled = b.Skills.SelectMany(g => g.Items).Where(s => s.Level is not null).ToList();
+    var tagGroups = b.Skills.Where(g => g.Items.Any(s => s.Level is null)).ToList();
+}
+<section class="biography" id="biography">
+
+    <div class="main_title center">
+        <div class="container max880">
+            <h3>Hakkımda</h3>
+            @foreach (var para in b.Paragraphs)
+            {
+                <p>@para</p>
+            }
+        </div>
+    </div>
+
+    <div class="fn_cs_info_items">
+        <div class="container">
+            <div class="row">
+                <ul>
+                    @for (var i = 0; i < b.Info.Count; i++)
+                    {
+                        var item = b.Info[i];
+                        var delay = (i * 0.15).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+                        <li class="wow fadeInUp" data-wow-delay="@(delay)s">
+                            <p>@item.Label:
+                                <span>
+                                    @if (string.IsNullOrWhiteSpace(item.Url))
+                                    {
+                                        @item.Value
+                                    }
+                                    else
+                                    {
+                                        var external = item.Url.StartsWith("http", StringComparison.OrdinalIgnoreCase);
+                                        <a href="@item.Url" target="@(external ? "_blank" : null)" rel="@(external ? "noopener noreferrer" : null)">@item.Value</a>
+                                    }
+                                </span>
+                            </p>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    @if (hasCv)
+    {
+        <div class="fn_cs_cv_btn">
+            <div class="container">
+                <span class="line top_hover"></span>
+                <span class="line bottom_hover"></span>
+                <span class="line top"></span>
+                <span class="line bottom"></span>
+                <a href="@b.CvFile" download>
+                    <span class="icon">
+                        <img src="~/svg/inbox.svg" alt="" class="fn__svg" />
+                        <img src="~/svg/arrow.svg" alt="" class="fn__svg arrow" />
+                    </span>
+                    <span>CV'mi indir</span>
+                </a>
+            </div>
+        </div>
+    }
+
+    <div class="fn_cs_tabs">
+        <div class="container max880">
+            <div class="row">
+
+                <div class="tab_header">
+                    <ul>
+                        <li class="active"><a href="#tab1">Deneyim</a></li>
+                        <li><a href="#tab2">Eğitim</a></li>
+                        @if (b.Certificates.Count > 0)
+                        {
+                            <li><a href="#tab4">Sertifikalar</a></li>
+                        }
+                        <li><a href="#tab3">Yetenekler</a></li>
+                    </ul>
+                </div>
+
+                <div class="tab_content">
+
+                    <div id="tab1" class="tab_item active">
+                        <div class="fn_cs_boxed_list">
+                            <ul>
+                                @foreach (var e in b.Experience)
+                                {
+                                    <li>
+                                        <div class="item">
+                                            <div class="item_top">
+                                                <h5>@e.Company</h5>
+                                                <span>( @e.Period )</span>
+                                            </div>
+                                            <h3>@e.Position</h3>
+                                            <p>@e.Description</p>
+                                        </div>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="tab2" class="tab_item">
+                        <div class="fn_cs_boxed_list">
+                            <ul>
+                                @foreach (var e in b.Education)
+                                {
+                                    <li>
+                                        <div class="item">
+                                            <div class="item_top">
+                                                <h5>@e.School</h5>
+                                                <span>( @e.Period )</span>
+                                            </div>
+                                            <h3>@e.Department</h3>
+                                            @if (!string.IsNullOrWhiteSpace(e.Description))
+                                            {
+                                                <p>@e.Description</p>
+                                            }
+                                        </div>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+
+                    @if (b.Certificates.Count > 0)
+                    {
+                        <div id="tab4" class="tab_item">
+                            <div class="fn_cs_boxed_list">
+                                <ul>
+                                    @foreach (var c in b.Certificates)
+                                    {
+                                        <li>
+                                            <div class="item">
+                                                <div class="item_top">
+                                                    <h5>@c.Issuer</h5>
+                                                    <span>( @c.Date )</span>
+                                                </div>
+                                                <h3>@c.Name</h3>
+                                                @if (!string.IsNullOrWhiteSpace(c.Url))
+                                                {
+                                                    <p><a href="@c.Url" target="_blank" rel="noopener noreferrer">Sertifikayı görüntüle</a></p>
+                                                }
+                                            </div>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+                    }
+
+                    <div id="tab3" class="tab_item">
+                        @if (levelled.Count > 0)
+                        {
+                            <div class="fn_cs_progress_bar">
+                                @foreach (var s in levelled)
+                                {
+                                    <div class="progress_item" data-value="@Math.Clamp(s.Level!.Value, 0, 100)">
+                                        <div class="item_in">
+                                            <h3 class="progress_title">@s.Name</h3>
+                                            <span class="progress_percent"></span>
+                                            <div class="progress_bg"></div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        @foreach (var g in tagGroups)
+                        {
+                            <div class="fn_cs_desc fn_skill_tags">
+                                <h4>@g.Title</h4>
+                                <ul>
+                                    @foreach (var s in g.Items.Where(s => s.Level is null))
+                                    {
+                                        <li>@s.Name</li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>

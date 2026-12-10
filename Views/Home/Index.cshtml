@@ -1,0 +1,14 @@
+﻿@model PortfolioContent
+
+<partial name="Sections/_About" model="Model" />
+<partial name="_NextSection" />
+<partial name="Sections/_Biography" model="Model" />
+<partial name="_NextSection" />
+<partial name="Sections/_Portfolio" model="Model.Projects" />
+<partial name="_NextSection" />
+@if (Model.Services.Count > 0)
+{
+    <partial name="Sections/_Services" model="Model.Services" />
+    <partial name="_NextSection" />
+}
+<partial name="Sections/_Contact" model="Model" />

@@ -1,0 +1,49 @@
+@model List<Project>
+<section class="portfolio" id="portfolio">
+
+    <div class="main_title center">
+        <div class="container max880">
+            <h3>Projelerim</h3>
+            <p>Üzerinde çalıştığım projelerden bazıları. Görsele tıklayarak büyütebilir, kaynak koduna GitHub'dan bakabilirsin.</p>
+            <div class="main_button">
+                <a href="#contact">Birlikte çalışmak istersen bana yaz</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="portfolio_list">
+        <div class="container">
+            <ul class="fn__masonry gallery_zoom">
+                @foreach (var p in Model)
+                {
+                    <li class="masonry_in">
+                        <div class="item">
+                            <div class="title_holder">
+                                <h3><a class="fn__link zoom" href="@p.Image" data-title="@p.Name">@p.Name</a></h3>
+                                <p class="fn_project_meta">@p.Category <span>·</span> @* Teknoloji adları İngilizce: büyük harfe çevrilirken "IDENTİTY" gibi Türkçe İ çıkmasın. *@<span lang="en">@string.Join(", ", p.Technologies)</span></p>
+                                <p class="fn_project_desc">@p.Description</p>
+                                <div class="fn_project_links">
+                                    @if (!string.IsNullOrWhiteSpace(p.GitHubUrl))
+                                    {
+                                        <a class="fn__link" href="@p.GitHubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(p.LiveUrl))
+                                    {
+                                        <a class="fn__link" href="@p.LiveUrl" target="_blank" rel="noopener noreferrer">Canlı Demo</a>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="img_holder">
+                                <a class="zoom" href="@p.Image" data-title="@p.Name" aria-label="@p.Name görselini büyüt"></a>
+                                <img src="~/img/thumb/square.jpg" alt="" />
+                                <div class="abs_img" data-bg-img="@p.Image"></div>
+                            </div>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+</section>

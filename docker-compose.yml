@@ -1,0 +1,16 @@
+services:
+  portfolio:
+    build: .
+    image: myportfolio
+    container_name: myportfolio
+    ports:
+      - "8080:8080"
+    environment:
+      # SMTP bilgileri .env dosyasından gelir (.env git'e girmez).
+      Smtp__Host: ${SMTP_HOST:-}
+      Smtp__Port: ${SMTP_PORT:-587}
+      Smtp__User: ${SMTP_USER:-}
+      Smtp__Password: ${SMTP_PASSWORD:-}
+      Smtp__From: ${SMTP_FROM:-}
+      Smtp__To: ${SMTP_TO:-}
+    restart: unless-stopped

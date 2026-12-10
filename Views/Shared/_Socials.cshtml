@@ -1,0 +1,19 @@
+@model List<SocialLink>
+@{
+    // Rewall tarzı ikonlar wwwroot/svg/social/ içinde. Dosyası olmayan tür için e-posta ikonuna düşmez; adı aynı olmalı.
+    var known = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        { "github", "linkedin", "instagram", "x", "twitter", "youtube", "telegram", "medium", "email" };
+}
+<ul>
+    @foreach (var s in Model)
+    {
+        var icon = known.Contains(s.Type) ? s.Type.ToLowerInvariant() : "email";
+        var external = !s.Url.StartsWith("mailto:", StringComparison.OrdinalIgnoreCase);
+        <li>
+            <a href="@s.Url" aria-label="@s.Label" title="@s.Label"
+               target="@(external ? "_blank" : null)" rel="@(external ? "noopener noreferrer" : null)">
+                <img src="~/svg/social/@(icon).svg" alt="" class="fn__svg" />
+            </a>
+        </li>
+    }
+</ul>

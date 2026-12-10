@@ -1,170 +1,119 @@
-⚙️ Kurulum ve Çalıştırma Adımları
-Projeyi kendi yerel ortamınızda ayağa kaldırmak için aşağıdaki adımları sırasıyla uygulayabilirsiniz:
+# Mustafa Nur · Kişisel Portfolyo
 
-Ön Gereksinimler
-.NET 10 SDK
+ASP.NET Core MVC (.NET 10) ile geliştirdiğim tek sayfalık kişisel portfolyo sitesi. Hakkımda bilgileri, deneyim, eğitim, sertifikalar, projeler ve çalışan bir iletişim formu içerir.
 
-PostgreSQL Veritabanı Sunucusu
+Sitedeki tüm içerik tek bir JSON dosyasından gelir: metin değiştirmek için koda dokunmak ya da veritabanı kurmak gerekmez.
 
-Tercihen Visual Studio 2022+ veya Visual Studio Code
+## Özellikler
 
-Adım Adım Kurulum
-Projeyi Klonlayın:
+- **JSON tabanlı içerik:** Tüm metinler `Data/portfolio.json` dosyasında. Dosya kaydedilince site yeniden başlatmadan güncellenir.
+- **İletişim formu:** Mesajlar MailKit ile SMTP (ör. Gmail) üzerinden e-posta olarak gelir.
+  - Anti-forgery token (CSRF koruması)
+  - IP başına dakikada en fazla 3 mesaj (rate limiting)
+  - Botlar için gizli tuzak alan (honeypot)
+- **Bölümler:** Ana sayfa, Hakkımda (Deneyim · Eğitim · Sertifikalar · Yetenekler sekmeleri), Projeler, İletişim. Boş bırakılan bölümler otomatik gizlenir.
+- **Mobil uyumlu:** Telefonda ve tablette üstte sabit menü, masaüstünde sol menü.
+- **Docker desteği:** Çok aşamalı `Dockerfile` ve `docker-compose.yml`.
+- **Gizli bilgiler koda girmez:** SMTP şifresi lokalde `user-secrets`, Docker'da `.env` dosyasında durur.
 
-Bash
-git clone [https://github.com/kullanici-adi/portfolio-yonetim-sistemi.git](https://github.com/kullanici-adi/portfolio-yonetim-sistemi.git)
-cd portfolio-yonetim-sistemi
-Veritabanı Bağlantısını Yapılandırın:
-MyWebSiteUI/appsettings.json dosyasındaki connection string alanını kendi local PostgreSQL bilgilerinize göre güncelleyin:
+## Kullanılan teknolojiler
 
-JSON
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=PortfolioDb;Username=postgres;Password=sifreniz"
-  }
-}
-Veritabanını Oluşturun (Migration):
-Terminal veya Package Manager Console üzerinden veritabanı tablolarını aktarın:
+| Alan | Teknoloji |
+| --- | --- |
+| Backend | C#, ASP.NET Core MVC (.NET 10) |
+| E-posta | MailKit |
+| Arayüz | Razor, HTML, CSS, JavaScript, jQuery |
+| Yayın | Docker, Docker Compose |
 
-Bash
-dotnet ef database update --project DataAccess --startup-project MyWebSiteUI
-Uygulamayı Çalıştırın:
+## Çalıştırma
 
-Bash
-dotnet run --project MyWebSiteUI
-Uygulama yayına girdiğinde tarayıcınızdan https://localhost:7... adresine giderek projeyi görüntüleyebilirsiniz.
+Gereksinim: [.NET 10 SDK](https://dotnet.microsoft.com/download)
 
-🖥️ Kullanım Rehberi
-Ziyaretçi Sayfası (/): Tek sayfa (One-Page) düzeninde tasarlanmıştır. Hakkımda, Yetenekler, Deneyimler, Projeler ve İletişim bölümleri ViewComponent yapısıyla dinamik olarak yüklenir.
+```powershell
+git clone https://github.com/MustafaNur/Portfolio.git
+cd Portfolio
+dotnet run --launch-profile http
+```
 
-Admin Paneli (/Admin): ASP.NET Core Identity ile korunan yönetim ekranıdır. Yeni proje ekleme, yetenek güncelleme, mesaj okuma ve içerik düzenleme gibi tüm CRUD operasyonları bu alandan yürütülür.
+Tarayıcıda: http://localhost:5159
 
-📜 Lisans
-Bu proje kişisel portföy sergileme ve geliştirme amacıyla tasarlanmıştır. Dilediğiniz gibi inceleyebilir, çatallayabilir (fork) ve kendi projenizde kullanabilirsiniz.
-"""
+SMTP ayarlanmadıysa site yine çalışır; form mesajları e-posta yerine terminal çıktısına yazılır (test için).
 
-with open("README.md", "w", encoding="utf-8") as f:
-f.write(content)
+## İletişim formunu ayarlama (Gmail)
 
-print("README.md başarıyla oluşturuldu.")
+1. Google hesabında **2 adımlı doğrulamayı** aç.
+2. `myaccount.google.com/apppasswords` adresinden bir **uygulama şifresi** oluştur (normal Gmail şifren değil).
+3. Ayarları `user-secrets` ile gir. Bu değerler proje klasörünün dışında saklanır, git'e girmez:
 
-Aşağıda projeniz için özel olarak hazırlanmış, tek parça ve eksiksiz **`README.md`** dosyasının Markdown içeriği yer almaktadır.
+```powershell
+dotnet user-secrets set "Smtp:Host" "smtp.gmail.com"
+dotnet user-secrets set "Smtp:Port" "587"
+dotnet user-secrets set "Smtp:User" "gonderen@gmail.com"
+dotnet user-secrets set "Smtp:Password" "UYGULAMA_SIFRESI"
+dotnet user-secrets set "Smtp:From" "gonderen@gmail.com"
+dotnet user-secrets set "Smtp:To" "mesajlarin-gidecegi@adres.com"
+```
 
-[file-tag: code-generated-file-0-1787254135428089621]
+Sunucuda aynı değerler ortam değişkeni olarak verilir (`__` bölüm ayırıcıdır): `Smtp__Host`, `Smtp__Port`, `Smtp__User`, `Smtp__Password`, `Smtp__From`, `Smtp__To`.
 
-```markdown
-# Portfolio Yönetim Sistemi
+## Docker ile çalıştırma
 
-ASP.NET Core MVC ve PostgreSQL kullanılarak geliştirilmiş, N-Tier Architecture (Çok Katmanlı Mimari) ve Repository Design Pattern ilkelerine dayanan kişisel portföy ve içerik yönetim uygulamasıdır.
+```powershell
+copy .env.example .env
+```
 
-Bu proje, modern web geliştirme standartlarına uygun olarak tasarlanmış olup ziyaretçilere şık bir vitrin sunarken, yöneticilere ise Identity altyapısı ile korunan kapsamlı bir yönetim paneli (Admin Dashboard) sağlar.
+`.env` dosyasındaki `SMTP_PASSWORD` satırına uygulama şifresini yaz (`.env` git'e girmez), sonra:
 
----
+```powershell
+docker compose up -d --build
+```
 
-## 💡 Proje Amacı ve Mimari Yaklaşım
+Tarayıcıda: http://localhost:8080 · Durdurmak için: `docker compose down`
 
-Projenin temel amacı; kod tekrarını önleyen (**DRY**), sorumlulukların ayrıştırıldığı (**Separation of Concerns**) ve katmanlar arası bağımlılıkların en aza indirildiği (**Loose Coupling**) sürdürülebilir bir sistem kurmaktır.
+İçerik ya da görseller değişince imajı yeniden derle: `docker compose up -d --build`
 
-- **Tek Sayfa (One-Page) Vitrin:** Ana sayfadaki Hakkımda, Yetenekler, Deneyimler, Projeler ve İletişim gibi bölümler `ViewComponent` yapısıyla modüler hale getirilmiştir. Böylece `HomeController` spagetti koda dönüşmez, her bileşen kendi verisini bağımsız olarak yönetir.
-- **Güvenli Yönetim Paneli:** `/Admin` yetki alanında (Area) çalışan panelle tüm içerikler dinamik olarak eklenebilir, güncellenebilir veya silinebilir.
+## İçeriği güncelleme
 
----
+Tüm metinler **`Data/portfolio.json`** dosyasındadır:
 
-## 🚀 Öne Çıkan Özellikler
+| Ne | Alan |
+| --- | --- |
+| Ad, unvan, tanıtım, fotoğraf | `profile` |
+| Hakkımda yazısı, iletişim bilgileri, deneyim, eğitim, sertifikalar, yetenekler | `biography` |
+| Projeler | `projects` (görseller `wwwroot/img/projects/`) |
+| Hizmetler | `services` (boş liste `[]` olursa bölüm gizlenir) |
+| İletişim, sosyal medya linkleri | `contact`, `socials` |
+| Ana renk, sayfa başlığı, açıklama | `site` |
 
-- **Çok Katmanlı Mimari (N-Tier Architecture):** Core, DataAccess, Business ve Presentation (UI) katmanları ile modüler yapı.
-- **Generic Repository & Unit of Work Pattern:** Veritabanı CRUD (Create, Read, Update, Delete) işlemlerinin tek bir jenerik merkezden yönetimi.
-- **Modüler UI (ViewComponent):** Tek sayfa vitrin mimarisinde esnek ve bileşen bazlı dinamik veri sunumu.
-- **Katmanlı Doğrulama (FluentValidation):** İş kurallarının ve veri doğrulamalarının Business katmanında güvenli bir şekilde işlenmesi.
-- **Güvenlik ve Yetkilendirme:** ASP.NET Core Identity altyapısı ile korunan Admin Paneli.
-- **Modern Arayüz:** Ziyaretçi ve Admin tarafında Tailwind CSS ile responsive ve estetik tasarım.
+- **Fotoğraf:** `wwwroot/img/` içine koy ve `profile.photo` yolunu güncelle. Aynı fotoğraf menüdeki yuvarlak logoda da kullanılır.
+- **CV:** `wwwroot/cv.pdf` olarak koy. Dosya yoksa "CV'mi indir" düğmesi görünmez.
+- **Sertifika linki:** Bir sertifikaya `"url"` eklenirse altında "Sertifikayı görüntüle" linki çıkar.
+- **Sosyal ikonlar:** `type` değeri `github`, `linkedin`, `instagram`, `x`, `medium` veya `email` olabilir.
+- **Sekme simgesi:** `wwwroot/img/favicon.svg`
 
----
+## Proje yapısı
 
-## 🛠️ Teknolojiler ve Kütüphaneler
+```
+Controllers/
+  HomeController.cs        Ana sayfa
+  ContactController.cs     POST /contact: doğrulama, honeypot, rate limit
+Data/
+  portfolio.json           Sitedeki tüm içerik
+Models/
+  PortfolioContent.cs      İçerik modeli
+  ContactForm.cs           Form doğrulama kuralları
+Services/
+  ContentService.cs        portfolio.json'u okur, değişince yeniden yükler
+  EmailSender.cs           MailKit ile SMTP gönderimi
+Views/
+  Home/Sections/           Ana sayfa, Hakkımda, Projeler, İletişim bölümleri
+  Shared/_Layout.cshtml    Sayfa iskeleti, sol menü ve mobil menü
+wwwroot/
+  css/site.css             Temaya eklenen stiller ve mobil düzenlemeler
+  js/init.js               Tema betikleri, form /contact adresine bağlı
+  img/projects/            Proje görselleri
+```
 
-### **Back-End & Mimariler**
-- **Framework:** .NET 10 / ASP.NET Core MVC
-- **ORM:** Entity Framework Core 10
-- **Veritabanı:** PostgreSQL (Npgsql.EntityFrameworkCore.PostgreSQL)
-- **Kimlik Doğrulama:** ASP.NET Core Identity
-- **Validasyon:** FluentValidation
-- **Tasarım Desenleri:** N-Tier Architecture, Generic Repository Pattern, Dependency Injection (DI)
+## Tema
 
-### **Front-End & UI**
-- **Şablon Motoru:** Razor Views & ViewComponents
-- **CSS Framework:** Tailwind CSS
-- **İkonlar:** FontAwesome / Custom SVG
-
----
-
-## 📐 Proje Yapısı ve Klasör Hiyerarşisi
-
-```text
-WebSite/
-├── Core/                              # Temel Varlıklar ve Sözleşmeler (Interfaces)
-│   ├── Entities/                      # Veritabanı Tablo Modelleri (About, Project, Skill vs.)
-│   └── Interfaces/                    # Generic Repository ve Servis Arayüzleri
-│
-├── DataAccess/                        # Veritabanı Bağlantısı ve Veri Erişim Katmanı
-│   ├── Context/                       # PortfolioContext (EF Core & Identity)
-│   ├── Migrations/                    # PostgreSQL Migration Dosyaları
-│   └── Repositories/                 # GenericRepository ve Somut Sınıflar
-│
-├── Business/                          # İş Mantığı ve Validasyon Katmanı
-│   ├── Concrete/                      # Manager Sınıfları (ProjectManager, SkillManager vs.)
-│   ├── Interfaces/                    # İş Katmanı Servis Arayüzleri
-│   └── ValidationRules/               # FluentValidation Doğrulama Kuralları
-│
-├── MyWebSiteUI/                       # Sunum Katmanı (ASP.NET Core MVC)
-│   ├── Areas/
-│   │   └── Admin/                     # Admin Paneli (Area)
-│   │       ├── Controllers/           # Admin CRUD Yönetim Controller'ları
-│   │       ├── Views/                 # Admin Panel Arayüz Sayfaları
-│   │       └── Views/Shared/          # Admin Layout ve Ortak Bileşenler
-│   ├── Controllers/                   # Ziyaretçi Tarafı Controller'ları (HomeController vb.)
-│   ├── Views/                         # Ziyaretçi Tarafı View ve ViewComponent'ler
-│   ├── wwwroot/                       # Statik Dosyalar (CSS, JS, Görseller, Tailwind Output)
-│   ├── Program.cs                     # DI Kayıtları ve Pipeline Ayarları
-│   └── appsettings.json               # Veritabanı ve Uygulama Konfigürasyonu
-└── dotnet-tools.json                  # Entity Framework Tools vb. Yerel Araç Tanımları
-⚙️ Kurulum ve Çalıştırma Adımları
-Projeyi kendi yerel ortamınızda ayağa kaldırmak için aşağıdaki adımları sırasıyla uygulayabilirsiniz:
-
-Ön Gereksinimler
-.NET 10 SDK
-
-PostgreSQL Veritabanı Sunucusu
-
-Tercihen Visual Studio 2022+ veya Visual Studio Code
-
-Adım Adım Kurulum
-Projeyi Klonlayın:
-
-Bash
-git clone [https://github.com/kullanici-adi/portfolio-yonetim-sistemi.git](https://github.com/kullanici-adi/portfolio-yonetim-sistemi.git)
-cd portfolio-yonetim-sistemi
-Veritabanı Bağlantısını Yapılandırın:
-MyWebSiteUI/appsettings.json dosyasındaki connection string alanını kendi local PostgreSQL bilgilerinize göre güncelleyin:
-
-JSON
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=PortfolioDb;Username=postgres;Password=sifreniz"
-  }
-}
-Veritabanını Oluşturun (Migration):
-Terminal veya Package Manager Console üzerinden veritabanı tablolarını aktarın:
-
-Bash
-dotnet ef database update --project DataAccess --startup-project MyWebSiteUI
-Uygulamayı Çalıştırın:
-
-Bash
-dotnet run --project MyWebSiteUI
-Uygulama yayına girdiğinde tarayıcınızdan https://localhost:7... adresine giderek projeyi görüntüleyebilirsiniz.
-
-🖥️ Kullanım Rehberi
-Ziyaretçi Sayfası (/): Tek sayfa (One-Page) düzeninde tasarlanmıştır. Hakkımda, Yetenekler, Deneyimler, Projeler ve İletişim bölümleri ViewComponent yapısıyla dinamik olarak yüklenir.
-
-Admin Paneli (/Admin): ASP.NET Core Identity ile korunan yönetim ekranıdır. Yeni proje ekleme, yetenek güncelleme, mesaj okuma ve içerik düzenleme gibi tüm CRUD operasyonları bu alandan yürütülür.
+Arayüz, Frenify'ın **Rewall** temasından uyarlanmıştır.

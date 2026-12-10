@@ -1,0 +1,146 @@
+﻿@inject IContentService ContentService
+@{
+    var c = ContentService.Get();
+    var title = ViewData["Title"] as string ?? c.Site.Title;
+    var baseUrl = string.IsNullOrWhiteSpace(c.Site.BaseUrl)
+        ? $"{Context.Request.Scheme}://{Context.Request.Host}"
+        : c.Site.BaseUrl.TrimEnd('/');
+    var mainColor = System.Text.RegularExpressions.Regex.IsMatch(c.Site.MainColor ?? "", "^#[0-9a-fA-F]{3,8}$")
+        ? c.Site.MainColor
+        : "#ffcc0d";
+
+    // Logo dairesinde profil fotoğrafı gösterilir; fotoğraf yoksa baş harfler.
+    var hasLogoPhoto = !string.IsNullOrWhiteSpace(c.Profile.Photo);
+
+    var nav = new List<(string Id, string Label)>
+    {
+        ("about", "Ana Sayfa"),
+        ("biography", "Hakkımda"),
+        ("portfolio", "Projeler"),
+    };
+    if (c.Services.Count > 0) nav.Add(("service", "Hizmetler"));
+    nav.Add(("contact", "İletişim"));
+}
+<!DOCTYPE html>
+<html lang="@c.Site.Language">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+    <meta name="description" content="@c.Site.Description" />
+    <meta name="author" content="@c.Profile.Name" />
+    <meta name="theme-color" content="@mainColor" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:description" content="@c.Site.Description" />
+    <meta property="og:url" content="@baseUrl/" />
+    @if (!string.IsNullOrWhiteSpace(c.Site.OgImage))
+    {
+        <meta property="og:image" content="@(baseUrl + c.Site.OgImage)" />
+        <meta name="twitter:card" content="summary_large_image" />
+    }
+
+    <link rel="icon" href="~/img/favicon.svg" type="image/svg+xml" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" />
+
+    <!-- Rewall teması -->
+    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/animate.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/magnific-popup.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+    <!-- Bu siteye özel eklemeler -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>:root { --main-color: @mainColor; }</style>
+</head>
+<body>
+
+<div class="rewall_fn_wrapper_all" data-nav-skin="transdark">
+    <div class="rewall_fn_wrapper">
+
+        <!-- Mobil menü -->
+        <div class="rewall_fn_mobilemenu_wrap">
+            <div class="logo_hamb">
+                <div class="in">
+                    <div class="menu_logo">
+                        <a href="#about" class="fn_text_logo@(hasLogoPhoto ? " has_photo" : "")" aria-label="Ana sayfa">@if (hasLogoPhoto) { <img src="@c.Profile.Photo" alt="@c.Profile.Name" /> } else { <text>@c.Profile.Initials</text> }</a>
+                    </div>
+                    <div class="hamburger hamburger--collapse-r" role="button" tabindex="0" aria-label="Menüyü aç/kapat">
+                        <div class="hamburger-box">
+                            <div class="hamburger-inner"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mobilemenu">
+                <div>
+                    <ul class="anchor_nav vert_menu_list">
+                        @for (var i = 0; i < nav.Count; i++)
+                        {
+                            <li class="@(i == 0 ? "current" : null)"><a href="#@nav[i].Id">@nav[i].Label</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- /Mobil menü -->
+
+        <!-- Sol menü (genişlik çizgiden sürüklenerek ayarlanır) -->
+        <div class="rewall_fn_sidebar" data-max="800" data-min="350">
+
+            <a href="#" class="nav__button" aria-label="Menüyü gizle/göster">
+                <span class="icon"><img src="~/svg/right-arrow.svg" alt="" class="fn__svg" /></span>
+                <span class="width_indicator"></span>
+            </a>
+
+            <div class="nav_line"></div>
+
+            <div class="sidebar_in">
+                <div class="logo">
+                    <a href="#about" class="fn_text_logo@(hasLogoPhoto ? " has_photo" : "")" aria-label="Ana sayfa">@if (hasLogoPhoto) { <img src="@c.Profile.Photo" alt="@c.Profile.Name" /> } else { <text>@c.Profile.Initials</text> }</a>
+                </div>
+                <nav class="navigation" aria-label="Ana menü">
+                    <ul class="anchor_nav">
+                        @for (var i = 0; i < nav.Count; i++)
+                        {
+                            <li class="@(i == 0 ? "current" : null)"><a href="#@nav[i].Id">@nav[i].Label</a></li>
+                        }
+                    </ul>
+                </nav>
+                <div class="copyright">
+                    <div class="social">
+                        @await Html.PartialAsync("_Socials", c.Socials)
+                    </div>
+                    <div class="desc">
+                        <p>&copy; @DateTime.Now.Year @c.Profile.Name</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /Sol menü -->
+
+        <!-- İçerik -->
+        <main class="rewall_fn_content">
+            <div class="fn__page">
+                @RenderBody()
+            </div>
+        </main>
+
+    </div>
+</div>
+
+<script src="~/js/jquery.js"></script>
+<script src="~/js/wow.min.js"></script>
+<script src="~/js/magnific-popup.js"></script>
+<script src="~/js/onepage.js"></script>
+<script src="~/js/isotope.js"></script>
+<script src="~/js/parallax.js"></script>
+<script src="~/js/waypoints.js"></script>
+<script src="~/js/init.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

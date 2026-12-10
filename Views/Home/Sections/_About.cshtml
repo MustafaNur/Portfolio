@@ -1,0 +1,43 @@
+@model PortfolioContent
+@{ var p = Model.Profile; }
+<section class="about" id="about">
+    <div class="fn_cs_about_modern">
+        <div class="container">
+            <div class="row">
+
+                <div class="left_part">
+                    <div class="left_in" id="scene">
+                        <div class="layer border" data-depth="0.2">
+                            <span class="span1"></span>
+                            <span class="span2"></span>
+                            <img src="~/img/thumb/450-550.jpg" alt="" />
+                        </div>
+                        <div class="img_holder layer" data-depth="0.3">
+                            <img src="~/img/thumb/450-550.jpg" alt="" />
+                            <div class="abs_img" data-bg-img="@p.Photo" role="img" aria-label="@p.Name portre fotoğrafı"></div>
+                        </div>
+                        <div class="dots layer" data-switch="disable" data-depth="0.4"></div>
+                    </div>
+                </div>
+
+                <div class="right_part">
+                    <div class="main_title fn_hero">
+                        <p class="fn_hello">Merhaba, ben</p>
+                        <h1 class="fn_name">@p.Name</h1>
+                        <p class="fn_role"><span>@p.Title</span></p>
+                        <p class="fn_intro">@p.Intro</p>
+                        <div class="fn_hero_buttons">
+                            <div class="main_button"><a href="#portfolio">Projelerim</a></div>
+                            <div class="main_button fn_ghost"><a href="#contact">İletişime geç</a></div>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(p.Signature))
+                        {
+                            <img class="fn_signature" src="@p.Signature" alt="@p.Name imzası" />
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

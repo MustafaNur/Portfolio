@@ -1,0 +1,163 @@
+{
+  // Sitedeki tüm metinler bu dosyadan gelir. Kaydettiğinde site yeniden başlatmadan güncellenir.
+  // Görseller wwwroot altına konur, burada "/img/..." diye yazılır.
+  // Güvenlik için telefon numarası ve açık adres bilerek eklenmedi.
+  "site": {
+    "title": "Mustafa Nur | Bilgisayar Programcısı & IT Destek",
+    "description": "Mustafa Nur - Bilgisayar Programcılığı mezunu. IT destek, ağ teknolojileri ve C# / ASP.NET Core ile web projeleri. Projeler, deneyim ve iletişim.",
+    "language": "tr",
+    "mainColor": "#ffcc0d",
+    "ogImage": "/img/Profile.jpeg",
+    "baseUrl": null
+  },
+  "profile": {
+    "name": "Mustafa Nur",
+    "initials": "MN",
+    "title": "Bilgisayar Programcısı & IT Destek",
+    "intro": "Bilgisayar Programcılığı mezunuyum. Kariyerimi IT destek ve sistem yönetimi alanında ilerletiyorum; ağ teknolojileri üzerine çalışıyor, C# ve ASP.NET Core ile web projeleri geliştiriyorum.",
+    "photo": "/img/Profile.jpeg",
+    "signature": null
+  },
+  "biography": {
+    "paragraphs": [
+      "Bilgisayar Programcılığı mezunuyum ve kariyerimi IT destek ve sistem yönetimi alanında ilerletmek istiyorum. Staj döneminde teknik destek, donanım bakımı ve sorun giderme süreçlerinde görev aldım.",
+      "Cisco Packet Tracer ile TCP/IP, DHCP, DNS ve VLAN yapılandırmaları üzerinde pratik yaptım ve BTK Akademi'de ağ eğitimime devam ediyorum. Perakende ve üretim sektörlerinde edindiğim müşteri ilişkileri, ekip çalışması ve disiplin deneyimiyle kullanıcı sorunlarına sakin ve çözüm odaklı yaklaşırım.",
+      "Öğrenmeye açık, sorumluluk alan ve ekibine değer katmayı hedefleyen biriyim."
+    ],
+    "info": [
+      { "label": "E-posta", "value": "mustafanur8241@gmail.com", "url": "mailto:mustafanur8241@gmail.com" },
+      { "label": "GitHub", "value": "github.com/MustafaNur", "url": "https://github.com/MustafaNur" },
+      { "label": "LinkedIn", "value": "linkedin.com/in/mustafa-nur-875768220", "url": "https://www.linkedin.com/in/mustafa-nur-875768220" }
+    ],
+    "cvFile": "/cv.pdf",
+    "experience": [
+      {
+        "company": "Toyotetsu Türkiye",
+        "position": "Operatör",
+        "period": "Ağu 2026 - Kas 2026",
+        "description": "Üretim süreçlerinde görev aldım; kalite kontrol ve iş güvenliği kurallarına uygun çalıştım. Ekip halinde üretim hedeflerini karşıladım."
+      },
+      {
+        "company": "Alshaya Group (Starbucks)",
+        "position": "Barista",
+        "period": "Oca 2025 - Mar 2026",
+        "description": "Yoğun tempoda müşteri ilişkilerini ve hizmet kalitesini yönettim. Ekip çalışması ve zaman yönetimi gerektiren bir ortamda tam zamanlı çalıştım."
+      },
+      {
+        "company": "ROVAAS",
+        "position": "Stajyer Teknisyen",
+        "period": "Haz 2024 - Ağu 2024",
+        "description": "Ekibe teknik destek verdim. Teknik dokümantasyonu hazırladım ve güncelledim."
+      },
+      {
+        "company": "Drupart",
+        "position": "Stajyer",
+        "period": "Eki 2020 - Haz 2021",
+        "description": "Drupal tabanlı web sitelerinde içerik girişi ve arayüz düzenlemeleri yaptım."
+      }
+    ],
+    "education": [
+      {
+        "school": "İstanbul Gelişim Üniversitesi",
+        "department": "Bilgisayar Programcılığı",
+        "period": "2021 - 2024"
+      },
+      {
+        "school": "STFA Meslek Lisesi",
+        "department": "Web Programcılığı",
+        "period": "2016 - 2021"
+      }
+    ],
+    // Her sertifikaya isteğe bağlı "url" eklenebilir: "Sertifikayı görüntüle" linki çıkar.
+    "certificates": [
+      { "name": "Ağ Teknolojileri ve Cihaz Yönetimi", "issuer": "BTK Akademi", "date": "Devam ediyor" },
+      { "name": "Yapay Zeka Uygulamaları Akademisi", "issuer": "Coderspace", "date": "Kasım 2026" },
+      { "name": "Ağ Temelleri", "issuer": "BTK Akademi", "date": "Eylül 2026" },
+      { "name": "Product Management Bootcamp", "issuer": "Coderspace", "date": "Mayıs 2026" }
+    ],
+    "skills": [
+      {
+        "title": "Ağ",
+        "items": [
+          { "name": "IPv4 / IPv6" },
+          { "name": "TCP / UDP" },
+          { "name": "DHCP" },
+          { "name": "DNS" },
+          { "name": "VLAN" },
+          { "name": "Ağ topolojileri" },
+          { "name": "Cisco Packet Tracer" }
+        ]
+      },
+      {
+        "title": "Sistem ve Destek",
+        "items": [
+          { "name": "Donanım bakımı" },
+          { "name": "Teknik sorun giderme" },
+          { "name": "Teknik dokümantasyon" }
+        ]
+      },
+      {
+        "title": "Yazılım",
+        "items": [
+          { "name": "C#" },
+          { "name": "ASP.NET Core" },
+          { "name": "Entity Framework Core" },
+          { "name": "MSSQL" },
+          { "name": "HTML / CSS / JavaScript" },
+          { "name": "Git / GitHub" }
+        ]
+      }
+    ]
+  },
+  // Proje görselleri wwwroot/img/projects/ içine konur.
+  "projects": [
+    {
+      "name": "Network STP Lab: PVST+ ve VLAN",
+      "description": "Üç switch'li yedekli bir ağı VLAN 10 ve 20 olarak ayırdım. Her VLAN'a farklı Root Bridge verip döngülerin PVST+ ile engellendiğini ve hat koptuğunda yedek hattın devreye girdiğini test ettim.",
+      "category": "Ağ Laboratuvarı",
+      "technologies": [ "Cisco Packet Tracer", "PVST+", "VLAN", "802.1Q" ],
+      "image": "/img/projects/network-stp-lab.svg",
+      "gitHubUrl": "https://github.com/MustafaNur/Network-STP-Lab",
+      "liveUrl": null
+    },
+    {
+      "name": "OSPF Lab: Yedekli Yol ve Cost Deneyi",
+      "description": "İki router arasına hızlı ve yavaş iki hat kurup OSPF'in en düşük cost'lu yolu seçtiğini gösterdim. Cost değerleriyle rotayı kaydırdım; yük paylaşımını (ECMP) ve hat kapanınca yedek yola geçişi test ettim.",
+      "category": "Ağ Laboratuvarı",
+      "technologies": [ "Cisco Packet Tracer", "OSPF", "ECMP", "Cisco IOS" ],
+      "image": "/img/projects/ospf-lab.svg",
+      "gitHubUrl": "https://github.com/MustafaNur/ospf-lab",
+      "liveUrl": null
+    },
+    {
+      "name": "Agriculture Project: Tarım Sitesi ve Yönetim Paneli",
+      "description": "Tarım firması için kurumsal site ve yönetim paneli. Tüm içerik panelden yönetiliyor; Identity ile giriş, grafikli özet ekranı ve Excel rapor özelliği var.",
+      "category": "Web Uygulaması",
+      "technologies": [ "ASP.NET Core", "EF Core", "MSSQL", "Identity", "ClosedXML" ],
+      "image": "/img/projects/agriculture-project.svg",
+      "gitHubUrl": "https://github.com/MustafaNur/AgricultureProject",
+      "liveUrl": null
+    },
+    {
+      "name": "FoodyTekmerWeb: Restoran Sitesi",
+      "description": "Tuzla TEKMER C# bootcamp'inde geliştirdiğim restoran sitesi ve ürün yönetim paneli. Bootcamp sonrasında ana sayfa, hakkımızda ve blog sayfalarını ekledim.",
+      "category": "Web Uygulaması",
+      "technologies": [ "ASP.NET Core 6.0", "EF Core", "MSSQL", "N-Tier" ],
+      "image": "/img/projects/foody-tekmer-web.svg",
+      "gitHubUrl": "https://github.com/MustafaNur/FoodyTekmerWeb",
+      "liveUrl": null
+    }
+  ],
+  // Freelance hizmet vermiyorsan bu listeyi boş bırak: [] — bölüm ve menü öğesi otomatik gizlenir.
+  "services": [],
+  "contact": {
+    "email": "mustafanur8241@gmail.com",
+    "location": "Türkiye",
+    "intro": "Bir iş fırsatı, proje ya da sadece merhaba demek için yazabilirsin. Genelde 1-2 gün içinde dönüş yaparım."
+  },
+  "socials": [
+    { "type": "github", "url": "https://github.com/MustafaNur", "label": "GitHub" },
+    { "type": "linkedin", "url": "https://www.linkedin.com/in/mustafa-nur-875768220", "label": "LinkedIn" },
+    { "type": "email", "url": "mailto:mustafanur8241@gmail.com", "label": "E-posta" }
+  ]
+}

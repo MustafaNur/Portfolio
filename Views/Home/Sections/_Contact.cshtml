@@ -1,0 +1,81 @@
+@model PortfolioContent
+@{ var c = Model.Contact; }
+<section class="contact" id="contact">
+
+    <div class="main_title center">
+        <div class="container max880">
+            <h3>İletişim</h3>
+            @if (!string.IsNullOrWhiteSpace(c.Intro))
+            {
+                <p>@c.Intro</p>
+            }
+        </div>
+    </div>
+
+    <div class="rewall_fn_contact">
+        <div class="container max880">
+
+            <!-- Form: /contact adresine gönderilir (ContactController) -->
+            <form class="contact_form" action="/contact" method="post" autocomplete="off" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div class="success" role="status" aria-live="polite"></div>
+                <div class="empty_notice" role="alert"><span>Lütfen zorunlu alanları doldurun.</span></div>
+
+                @* Gizli tuzak alanı (honeypot): gerçek ziyaretçi görmez, botlar doldurur. *@
+                <div class="fn_hp" aria-hidden="true">
+                    <label for="website">Web siteniz</label>
+                    <input id="website" name="Website" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="items_wrap">
+                    <div class="items">
+                        <div class="item half">
+                            <div class="input_wrapper">
+                                <input id="name" name="Name" type="text" maxlength="80" required />
+                                <label class="moving_placeholder" for="name">Adınız *</label>
+                            </div>
+                            <span class="fn_field_error" data-for="name"></span>
+                        </div>
+                        <div class="item half">
+                            <div class="input_wrapper">
+                                <input id="email" name="Email" type="email" maxlength="120" required />
+                                <label class="moving_placeholder" for="email">E-posta *</label>
+                            </div>
+                            <span class="fn_field_error" data-for="email"></span>
+                        </div>
+                        <div class="item">
+                            <div class="input_wrapper">
+                                <input id="subject" name="Subject" type="text" maxlength="120" />
+                                <label class="moving_placeholder" for="subject">Konu</label>
+                            </div>
+                            <span class="fn_field_error" data-for="subject"></span>
+                        </div>
+                        <div class="item">
+                            <div class="input_wrapper">
+                                <textarea id="message" name="Message" maxlength="4000" required></textarea>
+                                <label class="moving_placeholder" for="message">Mesajınız *</label>
+                            </div>
+                            <span class="fn_field_error" data-for="message"></span>
+                        </div>
+                        <div class="item">
+                            <a id="send_message" href="#" role="button">Mesajı Gönder</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <div class="fn_cs_contact_info">
+                @if (!string.IsNullOrWhiteSpace(c.Location))
+                {
+                    <p>Konum</p>
+                    <h3>@c.Location</h3>
+                }
+                <p>E-posta</p>
+                <h3><a href="mailto:@c.Email">@c.Email</a></h3>
+            </div>
+
+        </div>
+    </div>
+
+</section>

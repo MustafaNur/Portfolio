@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" font-family="Arial,sans-serif">
+  <title>OSPF Lab: yedekli yol ve cost deneyi</title>
+  <rect width="800" height="800" fill="#ffcc0d"/>
+  <rect x="60" y="60" width="680" height="560" rx="18" fill="#fff"/>
+  <text x="90" y="105" font-size="20" font-weight="700" fill="#1b1b1f">OSPF · Area 0</text>
+
+  <!-- LAN bağlantıları -->
+  <g stroke="#1b1b1f" stroke-width="5">
+    <line x1="150" y1="300" x2="250" y2="300"/>
+    <line x1="550" y1="300" x2="650" y2="300"/>
+  </g>
+
+  <!-- Hızlı hat: Gigabit -->
+  <path d="M290 275 C 350 160, 450 160, 510 275" fill="none" stroke="#ffcc0d" stroke-width="14" stroke-linecap="round"/>
+  <path d="M290 275 C 350 160, 450 160, 510 275" fill="none" stroke="#1b1b1f" stroke-width="3" stroke-linecap="round"/>
+  <rect x="320" y="142" width="160" height="32" rx="16" fill="#1b1b1f"/>
+  <text x="400" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Gigabit · cost 1</text>
+
+  <!-- Yavaş hat: Serial -->
+  <path d="M290 325 C 350 430, 450 430, 510 325" fill="none" stroke="#1b1b1f" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>
+  <rect x="316" y="408" width="168" height="32" rx="16" fill="#fff" stroke="#1b1b1f" stroke-width="3"/>
+  <text x="400" y="430" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1b1f">Serial · cost 64</text>
+
+  <!-- Router'lar -->
+  <g>
+    <circle cx="250" cy="300" r="50" fill="#1b1b1f"/>
+    <circle cx="550" cy="300" r="50" fill="#1b1b1f"/>
+    <g stroke="#ffcc0d" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M228 280 l-10 -10 m0 0 v9 m0 -9 h9"/>
+      <path d="M272 320 l10 10 m0 0 v-9 m0 9 h-9"/>
+      <path d="M528 280 l-10 -10 m0 0 v9 m0 -9 h9"/>
+      <path d="M572 320 l10 10 m0 0 v-9 m0 9 h-9"/>
+    </g>
+    <g fill="#fff" font-size="24" font-weight="700" text-anchor="middle">
+      <text x="250" y="309">R1</text>
+      <text x="550" y="309">R2</text>
+    </g>
+  </g>
+
+  <!-- PC'ler -->
+  <g>
+    <rect x="96" y="272" width="62" height="44" rx="5" fill="#e6e6e1" stroke="#1b1b1f" stroke-width="3"/>
+    <rect x="117" y="316" width="20" height="10" fill="#1b1b1f"/>
+    <rect x="642" y="272" width="62" height="44" rx="5" fill="#e6e6e1" stroke="#1b1b1f" stroke-width="3"/>
+    <rect x="663" y="316" width="20" height="10" fill="#1b1b1f"/>
+    <g font-size="15" fill="#6b6b66" text-anchor="middle">
+      <text x="127" y="350">PC1</text>
+      <text x="673" y="350">PC2</text>
+    </g>
+  </g>
+
+  <!-- Terminal çıktısı -->
+  <rect x="100" y="480" width="600" height="104" rx="10" fill="#1b1b1f"/>
+  <g font-family="Consolas,'Courier New',monospace" font-size="19">
+    <text x="124" y="520" fill="#ffcc0d">R1# show ip route ospf</text>
+    <text x="124" y="556" fill="#fff">O 192.168.2.0/24 [110/2] via 10.0.0.2</text>
+  </g>
+
+  <text x="400" y="695" text-anchor="middle" font-size="40" font-weight="700" fill="#1b1b1f">OSPF Cost Lab</text>
+  <text x="400" y="735" text-anchor="middle" font-size="22" fill="#1b1b1f">Yedekli yol · ECMP · Failover</text>
+</svg>
