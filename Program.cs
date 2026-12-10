@@ -1,4 +1,5 @@
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.HttpOverrides;
 using MyPortfolio.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +11,19 @@ builder.Services.Configure<SmtpOptions>(builder.Configuration.GetSection(SmtpOpt
 builder.Services.AddTransient<IEmailSender, EmailSender>();
 
 builder.Services.AddAntiforgery(o => o.HeaderName = "RequestVerificationToken");
+
+// Render gibi bir proxy arkasında: ziyaretçinin gerçek IP'si ve https bilgisi proxy'nin
+// eklediği X-Forwarded-For / X-Forwarded-Proto başlıklarından okunur.
+// Proxy'nin IP adresleri sabit olmadığı için bilinen proxy listesi boşaltılır; buna karşılık
+// ForwardLimit = 1 ile yalnızca listenin en sonundaki, yani proxy'nin kendisinin eklediği
+// değere güvenilir. Ziyaretçinin elle yazdığı sahte değerler listenin başında kalır, kullanılmaz.
+builder.Services.Configure<ForwardedHeadersOptions>(o =>
+{
+    o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    o.ForwardLimit = 1;
+    o.KnownIPNetworks.Clear();
+    o.KnownProxies.Clear();
+});
 
 // İletişim formu: IP başına dakikada en fazla 3 mesaj.
 builder.Services.AddRateLimiter(options =>
@@ -33,6 +47,9 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var app = builder.Build();
+
+// En başta olmalı: sonraki her adım (HTTPS yönlendirmesi, mesaj sınırı, loglar) gerçek IP'yi görsün.
+app.UseForwardedHeaders();
 
 if (!app.Environment.IsDevelopment())
 {
